@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plataforma TTwitter - Feed</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #1a1d24;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Container Principal da Aplicação */
+        .app-container {
+            width: 1000px;
+            max-width: 95%;
+            background-color: #161920;
+            border-radius: 12px;
+            display: grid;
+            grid-template-columns: 80px 1fr 280px;
+            grid-template-rows: 70px 1fr;
+            grid-template-areas: 
+                "sidebar search recommendations"
+                "sidebar feed recommendations";
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+            overflow: hidden;
+            min-height: 650px;
+        }
+
+        /* --- Barra Lateral de Navegação --- */
+        .sidebar {
+            grid-area: sidebar;
+            background-color: #1a1d24;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 0;
+            border-right: 1px solid #222630;
+        }
+
+        .sidebar-logo {
+            width: 40px;
+            height: 40px;
+            border: 2px solid #fff;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            margin-bottom: 40px;
+            font-size: 18px;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-links li a {
+            color: #8892b0;
+            font-size: 20px;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links li a:hover, .nav-links li.active a {
+            color: #ffffff;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+        }
+
+        /* --- Barra de Pesquisa Superior --- */
+        .search-bar-area {
+            grid-area: search;
+            display: flex;
+            align-items: center;
+            padding: 0 30px;
+            border-bottom: 1px solid #222630;
+        }
+
+        .search-box {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .search-box input {
+            width: 100%;
+            background-color: #1f242d;
+            border: none;
+            padding: 10px 15px 10px 40px;
+            border-radius: 20px;
+            color: #fff;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .search-box input::placeholder {
+            color: #6c757d;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #6c757d;
+            font-size: 14px;
+        }
+
+        /* --- Área Central (Feed e Criação de Post) --- */
+        .feed-area {
+            grid-area: feed;
+            padding: 25px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Caixa de Criar Post */
+        .create-post {
+            background-color: #1f242d;
+            border-radius: 10px;
+            padding: 15px;
+            border: 1px solid #2a303c;
+        }
+
+        .create-post textarea {
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: #fff;
+            font-size: 14px;
+            resize: none;
+            outline: none;
+            height: 40px;
+        }
+
+        .create-post textarea::placeholder {
+            color: #6c757d;
+        }
+
+        .create-post-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+            border-top: 1px solid #2a303c;
+            padding-top: 10px;
+        }
+
+        .post-tools {
+            display: flex;
+            gap: 15px;
+            color: #a0aec0;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .btn-post {
+            background-color: #0c5c76;
+            color: white;
+            border: none;
+            padding: 6px 20px;
+            border-radius: 15px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-post:hover {
+            background-color: #09475c;
+        }
+
+        /* Card de Publicação */
+        .post-card {
+            background-color: #1f242d;
+            border-radius: 10px;
+            padding: 20px;
+            border: 1px solid #2a303c;
+        }
+
+        .post-image-container {
+            width: 100%;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 15px;
+            background-color: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .post-image-container img {
+            width: 100%;
+            max-height: 350px;
+            object-fit: cover;
+        }
+
+        .post-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .avatar {
+            width: 32px;
+            height: 32px;
+            background-color: #fff;
+            border-radius: 50%;
+        }
+
+        .username {
+            font-size: 14px;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .post-interactions {
+            display: flex;
+            gap: 15px;
+            color: #a0aec0;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .post-interactions i:hover {
+            color: #fff;
+        }
+
+        .post-interactions .fa-heart:hover {
+            color: #e53e3e;
+        }
+
+        .post-text {
+            font-size: 13px;
+            color: #a0aec0;
+            line-height: 1.4;
+        }
+
+        /* --- Área Lateral Direita (Recomendações) --- */
+        .recommendations-area {
+            grid-area: recommendations;
+            background-color: #1a1d24;
+            padding: 25px 20px;
+            border-left: 1px solid #222630;
+        }
+
+        .recommendations-area h3 {
+            font-size: 14px;
+            color: #fff;
+            margin-bottom: 20px;
+        }
+
+        .recommendation-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            list-style: none;
+        }
+
+        .recommendation-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .user-suggestion {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .suggestion-avatar {
+            width: 28px;
+            height: 28px;
+            background-color: #fff;
+            border-radius: 50%;
+        }
+
+        .suggestion-name {
+            font-size: 12px;
+            color: #a0aec0;
+        }
+
+        .btn-follow {
+            background-color: transparent;
+            border: 1px solid #0c5c76;
+            color: #38bdf8;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 11px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-follow:hover {
+            background-color: #0c5c76;
+            color: #fff;
+        }
+    </style>
+    <!-- Ícones do FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- 1. Barra Lateral (Sidebar) -->
+        <aside class="sidebar">
+            <img src="Logo TT.svg" alt="logo TTwitter" class="sidebar-logo">
+            <ul class="nav-links">
+                <li class="active"><a href="#"><i class="fas fa-home"></i></a></li>
+                <li><a href="#"><i class="fas fa-bell"></i></a></li>
+                <li><a href="#"><i class="fas fa-comment-alt"></i></a></li>
+                <li class="sidebar-bottom"><a href="#"><i class="fas fa-cog"></i></a></li>
+            </ul>
+        </aside>
+
+        <!-- 2. Barra de Pesquisa Superior -->
+        <header class="search-bar-area">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Buscar">
+            </div>
+        </header>
+
+        <!-- 3. Área Central (Feed) -->
+        <main class="feed-area">
+            <!-- Caixa para criar postagem -->
+            <div class="create-post">
+                <textarea placeholder="No que está pensando...?"></textarea>
+                <div class="create-post-actions">
+                    <div class="post-tools">
+                        <i class="far fa-image"></i>
+                        <i class="far fa-smile"></i>
+                        <i class="fas fa-link"></i>
+                    </div>
+                    <button class="btn-post">Postar</button>
+                </div>
+            </div>
+
+            <!-- Card do Post -->
+            <div class="post-card">
+                <div class="post-image-container">
+                    <!-- Substitua o link abaixo pela imagem desejada -->
+                    <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=600&auto=format&fit=crop" alt="Post Image">
+                </div>
+                <div class="post-footer">
+                    <div class="user-info">
+                        <div class="avatar"></div>
+                        <span class="username">@usuario</span>
+                    </div>
+                    <div class="post-interactions">
+                        <i class="far fa-comment"></i>
+                        <i class="far fa-thumbs-up"></i>
+                        <i class="far fa-heart"></i>
+                    </div>
+                </div>
+                <p class="post-text">Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum</p>
+            </div>
+        </main>
+
+        <!-- 4. Painel Lateral Direito (Sugestões) -->
+        <aside class="recommendations-area">
+            <h3>Pessoas que você talvez conheça</h3>
+            <ul class="recommendation-list">
+                <li class="recommendation-item">
+                    <div class="user-suggestion">
+                        <div class="suggestion-avatar"></div>
+                        <span class="suggestion-name">@usuario</span>
+                    </div>
+                    <button class="btn-follow">Adicionar</button>
+                </li>
+                <li class="recommendation-item">
+                    <div class="user-suggestion">
+                        <div class="suggestion-avatar"></div>
+                        <span class="suggestion-name">@usuario</span>
+                    </div>
+                    <button class="btn-follow">Adicionar</button>
+                </li>
+                <li class="recommendation-item">
+                    <div class="user-suggestion">
+                        <div class="suggestion-avatar"></div>
+                        <span class="suggestion-name">@usuario</span>
+                    </div>
+                    <button class="btn-follow">Adicionar</button>
+                </li>
+                <li class="recommendation-item">
+                    <div class="user-suggestion">
+                        <div class="suggestion-avatar"></div>
+                        <span class="suggestion-name">@usuario</span>
+                    </div>
+                    <button class="btn-follow">Adicionar</button>
+                </li>
+            </ul>
+        </aside>
+    </div>
+
+</body>
+</html>

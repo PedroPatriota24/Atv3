@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tela de Cadastro</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #1a1d24; /* Fundo principal escuro limpo */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            display: flex;
+            background-color: transparent; /* Container transparente integrando ao fundo */
+            width: 850px;
+            max-width: 95%;
+            align-items: center;
+            justify-content: center;
+            gap: 50px;
+        }
+
+        /* Caixa do Formulário de Cadastro */
+        .form-box {
+            background-color: #f4f5f7;
+            padding: 30px;
+            border-radius: 12px;
+            width: 380px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .form-box h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #1a1d24;
+            font-size: 22px;
+        }
+
+        /* Estilo dos Inputs com Legenda Flutuante (Fieldset/Legend) */
+        .input-group {
+            position: relative;
+            margin-bottom: 15px;
+        }
+
+        .input-group fieldset {
+            border: 1px solid #b0b5bc;
+            border-radius: 6px;
+            padding: 0 10px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            background: #fff;
+            transition: border-color 0.3s;
+        }
+
+        .input-group fieldset:focus-within {
+            border-color: #11566a;
+            box-shadow: 0 0 0 1px #11566a;
+        }
+
+        .input-group legend {
+            font-size: 11px;
+            color: #555;
+            padding: 0 4px;
+        }
+
+        .input-group input {
+            width: 100%;
+            border: none;
+            outline: none;
+            background: transparent;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .input-group input::placeholder {
+            color: #aaa;
+        }
+
+        /* Ícone de olho na senha */
+        .toggle-password {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        /* Termos de Uso */
+        .terms {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            font-size: 12px;
+            color: #444;
+            margin: 20px 0;
+        }
+
+        .terms a {
+            color: #0c5c76;
+            text-decoration: none;
+        }
+
+        .terms a:hover {
+            text-decoration: underline;
+        }
+
+        /* Botão de Cadastro */
+        .btn-submit {
+            width: 100%;
+            background-color: #11566a;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-submit:hover {
+            background-color: #0c4353;
+        }
+
+        /* Link de Login */
+        .login-link {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            font-size: 12px;
+            color: #11566a;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .login-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Área da Logo Lateral */
+        .logo-box {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex: 1;
+        }
+
+        .logo-placeholder {
+            width: 180px;
+            height: 180px;
+            border: 3px solid #fff;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            background-color: #282c35;
+        }
+
+        /* Detalhes gráficos da logo */
+        .logo-placeholder::before, .logo-placeholder::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 3px solid transparent;
+        }
+        
+        .logo-placeholder::before {
+            border-top-color: #fff;
+            transform: rotate(-45deg);
+        }
+        
+        .logo-placeholder::after {
+            border-bottom-color: #fff;
+            transform: rotate(135deg);
+        }
+
+        .logo-icon {
+            font-size: 70px;
+            color: #fff;
+            z-index: 1;
+        }
+
+        /* Responsividade para celulares */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            .logo-box {
+                display: none;
+            }
+        }
+    </style>
+    <!-- Ícones do FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+
+    <div class="container">
+        <!-- Lado Esquerdo: Formulário de Cadastro -->
+        <div class="form-box">
+            <h2>Cadastro</h2>
+            <form>
+                <div class="input-group">
+                    <fieldset>
+                        <legend>Nome</legend>
+                        <input type="text" placeholder="nome de usuário" required>
+                    </fieldset>
+                </div>
+
+                <div class="input-group">
+                    <fieldset>
+                        <legend>Email</legend>
+                        <input type="email" placeholder="example@email.com" required>
+                    </fieldset>
+                </div>
+
+                <div class="input-group">
+                    <fieldset>
+                        <legend>Data de nascimento</legend>
+                        <input type="text" placeholder="xx/xx/xxxx" required>
+                    </fieldset>
+                </div>
+
+                <div class="input-group">
+                    <fieldset>
+                        <legend>Senha</legend>
+                        <input type="password" value="••••••••••••" required>
+                    </fieldset>
+                    <i class="fas fa-eye toggle-password"></i>
+                </div>
+
+                <div class="input-group">
+                    <fieldset>
+                        <legend>Confirmar senha</legend>
+                        <input type="password" value="••••••••••••" required>
+                    </fieldset>
+                    <i class="fas fa-eye toggle-password"></i>
+                </div>
+
+                <div class="terms">
+                    <input type="checkbox" id="terms" required>
+                    <label for="terms">Li e estou de acordo com os <a href="#">Termos</a> e <a href="#">Condições de uso</a>.</label>
+                </div>
+
+                <button type="submit" class="btn-submit">Cadastrar</button>
+
+                <a href="#" class="login-link">Fazer Login</a>
+            </form>
+        </div>
+
+        <!-- Lado Direito: Logo Estilizada -->
+        <div class="logo-box">
+ 
+           <img src="Logo TT.svg" alt="logo TTwitter">
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

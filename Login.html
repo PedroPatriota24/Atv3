@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login TTwitter</title>
+    <style>
+        /* --- Reset Básico e Estilos Globais --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #1a1d24; /* Cor de fundo principal */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* --- Container Principal (Layout de Duas Colunas) --- */
+        .login-container {
+            display: flex;
+            background-color: transparent; /* Fundo transparente para o container, a magia está no layout */
+            width: 800px;
+            max-width: 95%;
+            align-items: center;
+            justify-content: center;
+            gap: 50px; /* Espaçamento entre a logo e o formulário */
+        }
+
+        /* --- Lado Esquerdo: Área da Logo --- */
+        .logo-area {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .logo-placeholder {
+            width: 200px;
+            height: 200px;
+            border: 3px solid #fff; /* Borda branca externa */
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            background-color: #282c35;
+        }
+
+        /* Elementos gráficos dentro da logo (as linhas curvas brancas) */
+        .logo-placeholder::before, .logo-placeholder::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 3px solid transparent;
+        }
+        
+        .logo-placeholder::before {
+            border-top-color: #fff;
+            transform: rotate(-45deg);
+        }
+        
+        .logo-placeholder::after {
+            border-bottom-color: #fff;
+            transform: rotate(135deg);
+        }
+
+        .logo-icon {
+            font-size: 80px;
+            color: #fff;
+            z-index: 1; /* Garante que o ícone fique por cima das linhas */
+        }
+
+        /* --- Lado Direito: Área do Formulário --- */
+        .form-area {
+            flex: 1;
+            background-color: #f4f5f7; /* Cor de fundo clara do painel de login */
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .form-area h2 {
+            text-align: center;
+            color: #1a1d24;
+            margin-bottom: 30px;
+            font-size: 20px;
+        }
+
+        /* --- Estilização dos Campos de Input (com labels flutuantes) --- */
+        .input-group {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .input-group fieldset {
+            border: 1px solid #b0b5bc;
+            border-radius: 8px;
+            padding: 0 10px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            background: #fff;
+            transition: border-color 0.3s;
+        }
+
+        .input-group fieldset:focus-within {
+            border-color: #11566a;
+            box-shadow: 0 0 0 1px #11566a;
+        }
+
+        .input-group legend {
+            font-size: 11px;
+            color: #666;
+            padding: 0 4px;
+            margin-left: 6px;
+        }
+
+        .input-group input {
+            width: 100%;
+            border: none;
+            outline: none;
+            background: transparent;
+            font-size: 14px;
+            color: #333;
+        }
+
+        /* Estilização do ícone de 'olho' na senha */
+        .toggle-password {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #aaa;
+        }
+
+        /* --- Links e Botões --- */
+        .forgot-password {
+            display: block;
+            text-align: right;
+            font-size: 12px;
+            color: #0c5c76;
+            text-decoration: none;
+            margin-bottom: 25px;
+        }
+
+        .forgot-password:hover {
+            text-decoration: underline;
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background-color: #11566a; /* Cor do botão */
+            color: #fff;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-bottom: 15px;
+        }
+
+        .btn-login:hover {
+            background-color: #0c4353;
+        }
+
+        .btn-register {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid transparent;
+            border-radius: 8px;
+            background-color: transparent;
+            color: #0c5c76; /* Cor do texto do botão */
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .btn-register:hover {
+            background-color: #e8eaed;
+        }
+
+        /* --- Texto dos Termos --- */
+        .terms-text {
+            text-align: center;
+            font-size: 11px;
+            color: #555;
+            margin-top: 25px;
+            line-height: 1.4;
+        }
+
+        .terms-text a {
+            color: #0c5c76;
+            text-decoration: none;
+        }
+
+        .terms-text a:hover {
+            text-decoration: underline;
+        }
+
+        /* --- Responsividade --- */
+        @media (max-width: 768px) {
+            .login-container {
+                flex-direction: column; /* Muda para coluna em telas pequenas */
+                gap: 30px;
+            }
+            
+            .logo-area {
+                display: none; /* Oculta a logo em telas muito pequenas para focar no form */
+            }
+
+            .form-area {
+                width: 90%;
+                max-width: 400px;
+                padding: 30px;
+            }
+        }
+    </style>
+    <!-- Ícone para o 'olho' (usando FontAwesome, precisa de conexão) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+
+    <div class="login-container">
+        <!-- Lado Esquerdo: Logo (Substitua pelo seu <img> se tiver a imagem) -->
+        <div class="logo-box">
+            
+                <img src="Logo TT.svg" alt="logo TTwitter">
+            </div>
+        </div>
+
+        <!-- Lado Direito: Formulário de Login -->
+        <div class="form-area">
+            <h2>Bem vindo a plataforma TTwitter</h2>
+
+            <form>
+                <!-- Campo Email -->
+                <div class="input-group">
+                    <fieldset>
+                        <legend>Email</legend>
+                        <input type="email" placeholder="example@email.com" required>
+                    </fieldset>
+                </div>
+
+                <!-- Campo Senha -->
+                <div class="input-group">
+                    <fieldset>
+                        <legend>Senha</legend>
+                        <input type="password" value="••••••••••••" required>
+                    </fieldset>
+                    <i class="fas fa-eye toggle-password"></i> <!-- Ícone de olho do FontAwesome -->
+                </div>
+
+                <a href="#" class="forgot-password">Esqueci minha senha</a>
+
+                <button type="submit" class="btn-login">Entrar</button>
+                <button type="button" class="btn-register">Registrar</button>
+            </form>
+
+            <p class="terms-text">
+                Li e estou de acordo com os <a href="#">Termos</a> e <a href="#">Condições de uso</a>.
+            </p>
+        </div>
+    </div>
+
+</body>
+</html>
